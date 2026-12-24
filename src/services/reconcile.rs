@@ -292,8 +292,8 @@ pub fn recall(persisted: u64, missed: u64, unfetched: u64) -> Recall {
         persisted,
         missed,
         unfetched,
-        percent: (!capped && known > 0).then(|| persisted as f64 * 100.0 / known as f64),
-        lower_bound: (total > 0).then(|| persisted as f64 * 100.0 / total as f64),
+        percent: (!capped && known > 0).then_some(persisted as f64 * 100.0 / known as f64),
+        lower_bound: (total > 0).then_some(persisted as f64 * 100.0 / total as f64),
         capped,
     }
 }
@@ -303,7 +303,7 @@ impl Recall {
     /// the cap was hit, because both counts cover the fetched part.
     pub fn missed_pct(&self) -> Option<f64> {
         let known = self.persisted + self.missed;
-        (known > 0).then(|| self.missed as f64 * 100.0 / known as f64)
+        (known > 0).then_some(self.missed as f64 * 100.0 / known as f64)
     }
 }
 
