@@ -160,6 +160,13 @@ client is the peer IP; `X-Forwarded-For` is ignored unless
 `API_TRUST_FORWARDED_FOR=1` is set behind a proxy that overwrites the header.
 Each replica enforces its own budget.
 
+## Database indexes
+
+`bridge_transfers.transaction_id` and `transactions.timestamp` are indexed for
+the hash lookup and the reconciliation poll. On a large existing database, create
+them with `CREATE INDEX CONCURRENTLY` before deploying; the migration then
+skips them.
+
 ## Running locally
 
 Requires Postgres 18 and Redis.

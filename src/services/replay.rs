@@ -107,7 +107,7 @@ impl Tally {
     }
 
     pub fn agreement_pct(&self) -> Option<f64> {
-        (self.total > 0).then(|| self.agree as f64 * 100.0 / self.total as f64)
+        (self.total > 0).then_some(self.agree as f64 * 100.0 / self.total as f64)
     }
 }
 
